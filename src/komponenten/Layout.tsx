@@ -1,7 +1,18 @@
 import type { JSX } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
 
+function heutigesDatum(): string {
+  const heute = new Date()
+  const jahr = heute.getFullYear()
+  const monat = String(heute.getMonth() + 1).padStart(2, '0')
+  const tag = String(heute.getDate()).padStart(2, '0')
+
+  return `${jahr}-${monat}-${tag}`
+}
+
 function Layout(): JSX.Element {
+  const heute = heutigesDatum()
+
   return (
     <>
       <header className="seitenkopf">
@@ -18,7 +29,7 @@ function Layout(): JSX.Element {
             </NavLink>
             <NavLink
               className="navigation__link"
-              to="/briefing/2761369?datum=2026-11-27&motiv=Landschaft"
+              to={`/briefing/2761369?datum=${heute}&motiv=Landschaft`}
             >
               Briefing
             </NavLink>
