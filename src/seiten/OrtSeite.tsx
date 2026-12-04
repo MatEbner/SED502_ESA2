@@ -3,7 +3,9 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import FehlerAnzeige from '../komponenten/FehlerAnzeige'
 import LadeAnzeige from '../komponenten/LadeAnzeige'
+import SpotButton from '../komponenten/SpotButton'
 import ZeitleistenStunde from '../komponenten/ZeitleistenStunde'
+import useGespeicherteSpots from '../hooks/useGespeicherteSpots'
 import useOrt from '../hooks/useOrt'
 import useWetter from '../hooks/useWetter'
 import type { BewerteteStunde, Motiv, WetterStunde } from '../typen'
@@ -50,6 +52,7 @@ function OrtSeite(): JSX.Element {
   const [tage] = useState<string[]>(erstelleNaechsteSiebenTage)
   const [datum, setDatum] = useState<string>(() => tage[0] ?? '')
   const [motiv, setMotiv] = useState<Motiv>('Landschaft')
+  const { istGespeichert, schalteSpotUm } = useGespeicherteSpots()
   const { ort, status, fehler } = useOrt(id)
   const {
     stunden,
@@ -106,10 +109,16 @@ function OrtSeite(): JSX.Element {
       )}
       {status === 'success' && ort !== null && (
         <>
-          <p className="seitenkarte__beschreibung">
-            {ort.region ? `${ort.region}, ` : ''}
-            {ort.land}
-          </p>
+          <div className="ortkopf">
+            <p className="seitenkarte__beschreibung">
+              {ort.region ? `${ort.region}, ` : ''}
+              {ort.land}
+            </p>
+            <SpotButton
+              gespeichert={istGespeichert(ort.id)}
+              onUmschalten={(): void => schalteSpotUm(ort)}
+            />
+          </div>
 
           <section className="ortseitenabschnitt" aria-labelledby="datum-titel">
             <h2 id="datum-titel">Tag auswählen</h2>

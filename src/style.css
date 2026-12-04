@@ -208,6 +208,49 @@ h1 {
   color: var(--farbe-sekundaer);
 }
 
+.ortkopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ortkopf .seitenkarte__beschreibung {
+  margin-top: 0;
+}
+
+.spotbutton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--farbe-linie);
+  border-radius: 8px;
+  color: var(--farbe-navy);
+  background-color: var(--farbe-flaeche);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.spotbutton:hover {
+  border-color: var(--farbe-navy);
+}
+
+.spotbutton:focus-visible {
+  outline: 3px solid #78b7e5;
+  outline-offset: 2px;
+}
+
+.spotbutton--aktiv {
+  border-color: var(--farbe-erfolg);
+  color: #0e6040;
+  background-color: #e5f4ed;
+}
+
 .ortseitenabschnitt {
   margin-top: 32px;
 }
