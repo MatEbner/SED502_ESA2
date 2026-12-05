@@ -208,6 +208,59 @@ h1 {
   color: var(--farbe-sekundaer);
 }
 
+.spotsleer {
+  margin-top: 8px;
+}
+
+.spotsanzahl {
+  margin: 24px 0 0;
+  color: var(--farbe-sekundaer);
+  font-size: 0.9rem;
+}
+
+.spotkarte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--farbe-linie);
+  border-radius: 10px;
+  background-color: var(--farbe-flaeche);
+}
+
+.spotkarte__aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.entfernenaktion {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid var(--farbe-linie);
+  border-radius: 8px;
+  color: var(--farbe-fehler);
+  background-color: var(--farbe-flaeche);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.entfernenaktion:hover {
+  border-color: var(--farbe-fehler);
+  background-color: #fae9e7;
+}
+
+.entfernenaktion:focus-visible {
+  outline: 3px solid #78b7e5;
+  outline-offset: 2px;
+}
+
 .ortkopf {
   display: flex;
   flex-wrap: wrap;
