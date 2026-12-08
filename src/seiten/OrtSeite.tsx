@@ -8,7 +8,7 @@ import ZeitleistenStunde from '../komponenten/ZeitleistenStunde'
 import useGespeicherteSpots from '../hooks/useGespeicherteSpots'
 import useOrt from '../hooks/useOrt'
 import useWetter from '../hooks/useWetter'
-import type { BewerteteStunde, Motiv, WetterStunde } from '../typen'
+import type { BewerteteStunde, Motiv, Ort, WetterStunde } from '../typen'
 import baueBriefingDaten from '../utils/briefing'
 import {
   besteZeitfenster,
@@ -52,6 +52,7 @@ function OrtSeite(): JSX.Element {
   const [tage] = useState<string[]>(erstelleNaechsteSiebenTage)
   const [datum, setDatum] = useState<string>(() => tage[0] ?? '')
   const [motiv, setMotiv] = useState<Motiv>('Landschaft')
+  const [spotMeldung, setSpotMeldung] = useState<string>('')
   const { istGespeichert, schalteSpotUm } = useGespeicherteSpots()
   const { ort, status, fehler } = useOrt(id)
   const {
@@ -97,6 +98,16 @@ function OrtSeite(): JSX.Element {
     setMotiv(neuesMotiv)
   }
 
+  function meldeSpotUmschalten(ort: Ort): void {
+    const wirdEntfernt = istGespeichert(ort.id)
+    schalteSpotUm(ort)
+    setSpotMeldung(
+      wirdEntfernt
+        ? `${ort.name} aus gemerkten Spots entfernt.`
+        : `${ort.name} zu gemerkten Spots hinzugefügt.`,
+    )
+  }
+
   return (
     <section className="seitenkarte">
       <p className="seitenkarte__augenbraue">Dein Fotospot</p>
@@ -115,10 +126,16 @@ function OrtSeite(): JSX.Element {
               {ort.land}
             </p>
             <SpotButton
+              ortName={ort.name}
               gespeichert={istGespeichert(ort.id)}
-              onUmschalten={(): void => schalteSpotUm(ort)}
+              onUmschalten={(): void => meldeSpotUmschalten(ort)}
             />
           </div>
+          {spotMeldung !== '' && (
+            <p className="statushinweis" role="status">
+              {spotMeldung}
+            </p>
+          )}
 
           <div className="ortauswahl">
             <section
@@ -129,7 +146,7 @@ function OrtSeite(): JSX.Element {
               <div
                 className="datumsauswahl"
                 role="group"
-                aria-label="Datum auswählen"
+                aria-labelledby="datum-titel"
               >
                 {tage.map((tag: string, index: number): JSX.Element => (
                   <button
@@ -154,7 +171,7 @@ function OrtSeite(): JSX.Element {
               <div
                 className="motivsauswahl"
                 role="group"
-                aria-label="Motiv auswählen"
+                aria-labelledby="motiv-titel"
               >
                 {motive.map((motivOption: Motiv): JSX.Element => (
                   <button

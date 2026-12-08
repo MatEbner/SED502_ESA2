@@ -51,7 +51,7 @@ function ZeitleistenStunde({
           </div>
         </dl>
         <p className={`fotowert ${scoreKlasse}`}>
-          Foto-Score: <strong>{stunde.score}/100</strong> · {scoreText}
+          Foto-Score: <strong>{stunde.score} von 100</strong> · {scoreText}
         </p>
         {(goldeneStunde || bestesZeitfenster) && (
           <ul className="stundemerkmale">

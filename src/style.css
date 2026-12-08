@@ -290,8 +290,16 @@ h1 {
 }
 
 .statusanzeige--fehler {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--abstand-3);
   border-color: var(--farbe-fehler);
   color: var(--farbe-fehler);
+}
+
+.statusanzeige__symbol {
+  flex: 0 0 auto;
+  font-weight: 700;
 }
 
 .ortliste {
@@ -655,12 +663,6 @@ h1 {
 
 .briefingausgabe__text p + p {
   margin-top: var(--abstand-5);
-}
-
-.briefingausgabe__streamhinweis {
-  margin: var(--abstand-5) 0 0;
-  color: var(--farbe-sekundaer);
-  font-size: var(--schriftgroesse-status);
 }
 
 .briefingausgabe__aktionen {

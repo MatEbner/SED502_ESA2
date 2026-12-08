@@ -2,11 +2,13 @@ import type { JSX } from 'react'
 
 interface SpotButtonProps {
   gespeichert: boolean
+  ortName: string
   onUmschalten: () => void
 }
 
 function SpotButton({
   gespeichert,
+  ortName,
   onUmschalten,
 }: SpotButtonProps): JSX.Element {
   return (
@@ -14,10 +16,10 @@ function SpotButton({
       className={`spotbutton${gespeichert ? ' spotbutton--aktiv' : ''}`}
       type="button"
       aria-pressed={gespeichert}
-      title={
+      aria-label={
         gespeichert
-          ? 'Aus den gemerkten Spots entfernen'
-          : 'Ort in den gemerkten Spots speichern'
+          ? `${ortName}: Aus den gemerkten Spots entfernen`
+          : `${ortName}: In den gemerkten Spots speichern`
       }
       onClick={onUmschalten}
     >

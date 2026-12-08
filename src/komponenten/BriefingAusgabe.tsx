@@ -28,14 +28,13 @@ function BriefingAusgabe({
 
   return (
     <div className="briefingbereich">
-      {istAmLaden && !hatText && (
-        <LadeAnzeige nachricht="KI-Briefing wird erstellt ..." />
+      {istAmLaden && (
+        <LadeAnzeige nachricht="Briefing wird erstellt ..." />
       )}
 
       {hatText && (
         <article
           className="briefingausgabe"
-          aria-live="polite"
           aria-busy={istAmLaden}
         >
           <div className="briefingausgabe__text">
@@ -43,12 +42,13 @@ function BriefingAusgabe({
               <p key={index}>{absatz}</p>
             ))}
           </div>
-          {istAmLaden && (
-            <p className="briefingausgabe__streamhinweis" role="status">
-              Briefing wird geschrieben ...
-            </p>
-          )}
         </article>
+      )}
+
+      {status === 'success' && hatText && (
+        <p className="statushinweis" role="status">
+          Briefing ist fertig.
+        </p>
       )}
 
       {status === 'error' && fehler !== null && (
@@ -56,7 +56,7 @@ function BriefingAusgabe({
       )}
 
       {status === 'idle' && hatText && (
-        <p className="statushinweis">
+        <p className="statushinweis" role="status">
           Die Erstellung wurde abgebrochen.
         </p>
       )}

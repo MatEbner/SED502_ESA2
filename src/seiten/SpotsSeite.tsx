@@ -1,4 +1,5 @@
 import type { JSX } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import useGespeicherteSpots from '../hooks/useGespeicherteSpots'
 import type { Ort } from '../typen'
@@ -8,7 +9,13 @@ function formatiereOrtsangabe(ort: Ort): string {
 }
 
 function SpotsSeite(): JSX.Element {
+  const [statusMeldung, setStatusMeldung] = useState<string>('')
   const { spots, entferneSpot } = useGespeicherteSpots()
+
+  function entferneSpotMitMeldung(spot: Ort): void {
+    entferneSpot(spot.id)
+    setStatusMeldung(`${spot.name} aus gemerkten Spots entfernt.`)
+  }
 
   return (
     <section className="seitenkarte">
@@ -18,6 +25,11 @@ function SpotsSeite(): JSX.Element {
         Hier findest du alle Orte, die du für deine nächsten Fotoplanungen
         gespeichert hast.
       </p>
+      {statusMeldung !== '' && (
+        <p className="statushinweis" role="status">
+          {statusMeldung}
+        </p>
+      )}
 
       {spots.length === 0 ? (
         <div className="spotsleer">
@@ -62,7 +74,7 @@ function SpotsSeite(): JSX.Element {
                       className="entfernenaktion"
                       type="button"
                       aria-label={`${spot.name} aus gemerkten Spots entfernen`}
-                      onClick={(): void => entferneSpot(spot.id)}
+                      onClick={(): void => entferneSpotMitMeldung(spot)}
                     >
                       Entfernen
                     </button>
