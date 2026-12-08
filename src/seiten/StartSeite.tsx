@@ -40,7 +40,10 @@ function StartSeite(): JSX.Element {
         <p className="statushinweis">Keine Orte gefunden. Versuche einen anderen Suchbegriff.</p>
       )}
       {orte.length > 0 && (
-        <ul className="ortliste" aria-label="Suchergebnisse">
+        <ul
+          className="ortliste ortliste--suchergebnisse"
+          aria-label="Suchergebnisse"
+        >
           {orte.map((ort: Ort): JSX.Element => (
             <li key={ort.id}>
               <OrtKarte ort={ort} />

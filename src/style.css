@@ -40,7 +40,7 @@
   --abstand-seite: var(--abstand-6);
 
   --breite-container: 75rem;
-  --breite-karte: 47.5rem;
+  --breite-karte: 75rem;
   --breite-text: 58ch;
   --breite-text-briefing: 68ch;
   --breite-zeitleistenzeit: 3.25rem;
@@ -256,6 +256,10 @@ h1 {
   list-style: none;
 }
 
+.ortliste--suchergebnisse {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
 .ortkarte {
   padding: var(--abstand-6);
   border: 1px solid var(--farbe-linie);
@@ -379,6 +383,16 @@ h1 {
   margin-top: var(--abstand-11);
 }
 
+.ortauswahl {
+  display: grid;
+  gap: var(--abstand-9);
+  margin-top: var(--abstand-11);
+}
+
+.ortauswahl > .ortseitenabschnitt {
+  margin-top: 0;
+}
+
 .ortseitenabschnitt h2 {
   margin: 0 0 var(--abstand-5);
   color: var(--farbe-navy);
@@ -392,11 +406,11 @@ h1 {
 }
 
 .datumsauswahl {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
 }
 
 .motivsauswahl {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
 }
 
 .auswahlknopf {
@@ -439,6 +453,7 @@ h1 {
 
 .zeitleiste {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--abstand-4);
   margin: var(--abstand-6) 0 0;
   padding: 0;
@@ -512,7 +527,7 @@ h1 {
 
 .zeitleistenstunde__werte {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4rem), 1fr));
   gap: var(--abstand-3);
   margin: 0;
 }
@@ -669,6 +684,10 @@ h1 {
     justify-content: space-between;
   }
 
+  .navigation {
+    flex-wrap: nowrap;
+  }
+
   .seiteninhalt {
     padding-block: var(--abstand-14);
   }
@@ -681,11 +700,25 @@ h1 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .datumsauswahl {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+  .ortauswahl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .motivsauswahl {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .zeitleiste {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --breite-container: 90rem;
+    --breite-karte: 90rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --breite-container: 100rem;
+    --breite-karte: 100rem;
   }
 }

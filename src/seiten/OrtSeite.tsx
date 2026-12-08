@@ -120,40 +120,56 @@ function OrtSeite(): JSX.Element {
             />
           </div>
 
-          <section className="ortseitenabschnitt" aria-labelledby="datum-titel">
-            <h2 id="datum-titel">Tag auswählen</h2>
-            <div className="datumsauswahl" role="group" aria-label="Datum auswählen">
-              {tage.map((tag: string, index: number): JSX.Element => (
-                <button
-                  key={tag}
-                  className={`auswahlknopf${datum === tag ? ' auswahlknopf--aktiv' : ''}`}
-                  type="button"
-                  aria-pressed={datum === tag}
-                  onClick={(): void => waehleDatum(tag)}
-                >
-                  {index === 0 && <span>Heute</span>}
-                  <time dateTime={tag}>{formatiereDatum(tag)}</time>
-                </button>
-              ))}
-            </div>
-          </section>
+          <div className="ortauswahl">
+            <section
+              className="ortseitenabschnitt"
+              aria-labelledby="datum-titel"
+            >
+              <h2 id="datum-titel">Tag auswählen</h2>
+              <div
+                className="datumsauswahl"
+                role="group"
+                aria-label="Datum auswählen"
+              >
+                {tage.map((tag: string, index: number): JSX.Element => (
+                  <button
+                    key={tag}
+                    className={`auswahlknopf${datum === tag ? ' auswahlknopf--aktiv' : ''}`}
+                    type="button"
+                    aria-pressed={datum === tag}
+                    onClick={(): void => waehleDatum(tag)}
+                  >
+                    {index === 0 && <span>Heute</span>}
+                    <time dateTime={tag}>{formatiereDatum(tag)}</time>
+                  </button>
+                ))}
+              </div>
+            </section>
 
-          <section className="ortseitenabschnitt" aria-labelledby="motiv-titel">
-            <h2 id="motiv-titel">Fotomotiv</h2>
-            <div className="motivsauswahl" role="group" aria-label="Motiv auswählen">
-              {motive.map((motivOption: Motiv): JSX.Element => (
-                <button
-                  key={motivOption}
-                  className={`auswahlknopf${motiv === motivOption ? ' auswahlknopf--aktiv' : ''}`}
-                  type="button"
-                  aria-pressed={motiv === motivOption}
-                  onClick={(): void => waehleMotiv(motivOption)}
-                >
-                  {motivOption}
-                </button>
-              ))}
-            </div>
-          </section>
+            <section
+              className="ortseitenabschnitt"
+              aria-labelledby="motiv-titel"
+            >
+              <h2 id="motiv-titel">Fotomotiv</h2>
+              <div
+                className="motivsauswahl"
+                role="group"
+                aria-label="Motiv auswählen"
+              >
+                {motive.map((motivOption: Motiv): JSX.Element => (
+                  <button
+                    key={motivOption}
+                    className={`auswahlknopf${motiv === motivOption ? ' auswahlknopf--aktiv' : ''}`}
+                    type="button"
+                    aria-pressed={motiv === motivOption}
+                    onClick={(): void => waehleMotiv(motivOption)}
+                  >
+                    {motivOption}
+                  </button>
+                ))}
+              </div>
+            </section>
+          </div>
 
           <section
             className="ortseitenabschnitt"
