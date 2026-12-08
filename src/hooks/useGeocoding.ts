@@ -30,7 +30,10 @@ function leseOrte(antwort: unknown): Ort[] {
   return ergebnisse.map(leseOpenMeteoOrt)
 }
 
-function useGeocoding(suchbegriff: string): UseGeocodingErgebnis {
+function useGeocoding(
+  suchbegriff: string,
+  suchanfrageNummer: number,
+): UseGeocodingErgebnis {
   const [orte, setOrte] = useState<Ort[]>([])
   const [status, setStatus] = useState<LadeStatus>('idle')
   const [fehler, setFehler] = useState<string | null>(null)
@@ -92,7 +95,7 @@ function useGeocoding(suchbegriff: string): UseGeocodingErgebnis {
     return (): void => {
       controller.abort()
     }
-  }, [suchbegriff])
+  }, [suchbegriff, suchanfrageNummer])
 
   return { orte, status, fehler }
 }

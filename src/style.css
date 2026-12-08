@@ -233,10 +233,38 @@ h1 {
   font: inherit;
 }
 
+.suchfeld__absenden {
+  width: 100%;
+  min-height: var(--zielgroesse-beruehrung);
+  padding: var(--abstand-4) var(--abstand-6);
+  border: 1px solid var(--farbe-navy);
+  border-radius: var(--radius-mittel);
+  color: var(--farbe-flaeche);
+  background-color: var(--farbe-navy);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.suchfeld__absenden:hover {
+  background-color: var(--farbe-navy-hell);
+}
+
 .suchfeld__hinweis {
   margin: 0;
   color: var(--farbe-sekundaer);
   font-size: var(--schriftgroesse-status);
+}
+
+.suchfeld__fehler {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--abstand-3);
+}
+
+.suchfeld__fehler span {
+  flex: 0 0 auto;
+  font-weight: 700;
 }
 
 .statushinweis {
