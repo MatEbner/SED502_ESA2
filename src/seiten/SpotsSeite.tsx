@@ -37,7 +37,10 @@ function SpotsSeite(): JSX.Element {
               ? '1 Spot gespeichert'
               : `${spots.length} Spots gespeichert`}
           </p>
-          <ul className="ortliste" aria-label="Gespeicherte Fotospots">
+          <ul
+            className="ortliste ortliste--spots"
+            aria-label="Gespeicherte Fotospots"
+          >
             {spots.map((spot: Ort): JSX.Element => (
               <li key={spot.id}>
                 <article className="spotkarte">

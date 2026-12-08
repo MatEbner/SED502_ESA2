@@ -260,6 +260,10 @@ h1 {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 }
 
+.ortliste--spots {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .ortkarte {
   padding: var(--abstand-6);
   border: 1px solid var(--farbe-linie);
@@ -608,8 +612,10 @@ h1 {
 }
 
 .briefingausgabe__text {
+  min-width: 0;
   max-width: var(--breite-text-briefing);
   line-height: var(--zeilenhoehe-briefing);
+  overflow-wrap: anywhere;
 }
 
 .briefingausgabe__text p {
@@ -638,6 +644,11 @@ h1 {
   margin-top: 0;
 }
 
+.briefingausgabe__aktionen > .briefingaktion,
+.briefingausgabe__aktionen > .sekundaeraktion {
+  width: 100%;
+}
+
 .quellenhinweis {
   margin: var(--abstand-5) 0 0;
   color: var(--farbe-sekundaer);
@@ -650,10 +661,12 @@ h1 {
   margin: var(--abstand-9) 0 0;
 }
 
-.parameterliste div {
+.parameterliste > div {
+  min-width: 0;
   padding: var(--abstand-5);
   border-radius: var(--radius-mittel);
   background-color: var(--farbe-hintergrund);
+  overflow-wrap: anywhere;
 }
 
 .parameterliste dt {
@@ -673,7 +686,17 @@ h1 {
   text-align: center;
 }
 
-.seitenfuss p {
+.seitenfuss__innen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--abstand-2);
+  width: 100%;
+  max-width: var(--breite-container);
+  margin-inline: auto;
+}
+
+.seitenfuss__innen p {
   margin: 0;
 }
 
@@ -694,6 +717,20 @@ h1 {
 
   .seitenkarte {
     padding: var(--abstand-12);
+  }
+
+  .ortliste--spots {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .briefingausgabe__aktionen > .briefingaktion,
+  .briefingausgabe__aktionen > .sekundaeraktion {
+    width: auto;
+  }
+
+  .seitenfuss__innen {
+    flex-direction: row;
+    justify-content: space-between;
   }
 
   .parameterliste {

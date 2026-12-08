@@ -44,7 +44,13 @@ function Layout(): JSX.Element {
         <Outlet />
       </main>
       <footer className="seitenfuss">
-        <p>Gute Bedingungen für dein nächstes Fotomotiv.</p>
+        <div className="seitenfuss__innen">
+          <p>Gute Bedingungen für dein nächstes Fotomotiv.</p>
+          <p>
+            Wetterdaten:{' '}
+            <a href="https://open-meteo.com/">Open-Meteo</a>
+          </p>
+        </div>
       </footer>
     </>
   )
