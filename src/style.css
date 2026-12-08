@@ -1,32 +1,101 @@
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #102a43;
-  background-color: #f1f5f9;
+  font-family: var(--schriftfamilie);
+  font-size: var(--schriftgroesse-basis);
+  color: var(--farbe-text);
+  background-color: var(--farbe-hintergrund);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  line-height: 1.5;
+  line-height: var(--zeilenhoehe-basis);
 
+  --schriftfamilie: Arial, Helvetica, sans-serif;
+  --schriftgroesse-basis: 1rem;
+  --schriftgroesse-marke: 1.2rem;
+  --schriftgroesse-klein: 0.875rem;
+  --schriftgroesse-kompakt: 0.8rem;
+  --schriftgroesse-status: 0.9rem;
+  --schriftgroesse-beschreibung: 1.05rem;
+  --schriftgroesse-kartentitel: 1.125rem;
+  --schriftgroesse-abschnitt: 1.25rem;
+  --schriftgroesse-haupttitel: clamp(1.75rem, 5vw, 2.5rem);
+  --zeilenhoehe-basis: 1.5;
+  --zeilenhoehe-titel: 1.2;
+  --zeilenhoehe-briefing: 1.65;
+  --buchstabenabstand-augenbraue: 0.04em;
+  --text-unterstreichung-dicke: 0.0625rem;
+
+  --abstand-1: 0.25rem;
+  --abstand-2: 0.375rem;
+  --abstand-3: 0.5rem;
+  --abstand-4: 0.625rem;
+  --abstand-5: 0.75rem;
+  --abstand-6: 1rem;
+  --abstand-7: 1.125rem;
+  --abstand-8: 1.25rem;
+  --abstand-9: 1.5rem;
+  --abstand-10: 1.75rem;
+  --abstand-11: 2rem;
+  --abstand-12: 2.25rem;
+  --abstand-13: 2.5rem;
+  --abstand-14: 3.5rem;
+  --abstand-seite: var(--abstand-6);
+
+  --breite-container: 75rem;
+  --breite-karte: 47.5rem;
+  --breite-text: 58ch;
+  --breite-text-briefing: 68ch;
+  --breite-zeitleistenzeit: 3.25rem;
+
+  --radius-klein: 0.375rem;
+  --radius-mittel: 0.5rem;
   --farbe-navy: #102a43;
+  --farbe-navy-hell: #284761;
   --farbe-hintergrund: #f1f5f9;
   --farbe-flaeche: #ffffff;
   --farbe-text: #102a43;
   --farbe-sekundaer: #3e566e;
   --farbe-linie: #cbd6e2;
   --farbe-erfolg: #16845b;
+  --farbe-erfolg-text: #0e6040;
+  --farbe-erfolg-hintergrund: #e5f4ed;
+  --farbe-score-gut: #286044;
+  --farbe-score-gut-hintergrund: #eef7f0;
   --farbe-warnung: #c58a25;
+  --farbe-score-mittel: #805911;
+  --farbe-score-mittel-hintergrund: #fbf3df;
   --farbe-fehler: #c0392b;
-  --radius-karte: 12px;
+  --farbe-fehler-text: #842d25;
+  --farbe-fehler-hintergrund: #fae9e7;
+  --farbe-fokus: #78b7e5;
+  --farbe-schatten: rgb(16 42 67 / 6%);
+  --radius-karte: 0.75rem;
+  --radius-pill: 999rem;
 }
+
+/* Breakpoints: 480px, 768px, 1024px und 1280px; nur bei Bedarf verwenden. */
 
 * {
   box-sizing: border-box;
 }
 
 body {
-  min-width: 320px;
+  min-width: 20rem;
   min-height: 100vh;
   margin: 0;
   background-color: var(--farbe-hintergrund);
+  overflow-wrap: anywhere;
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
 }
 
 a {
@@ -34,8 +103,8 @@ a {
 }
 
 a:focus-visible {
-  outline: 3px solid #78b7e5;
-  outline-offset: 3px;
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: var(--abstand-1);
 }
 
 .seitenkopf {
@@ -46,16 +115,17 @@ a:focus-visible {
 .seitenkopf__innen {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  width: min(100% - 32px, 1200px);
-  margin: 0 auto;
-  padding: 18px 0;
+  gap: var(--abstand-5);
+  width: 100%;
+  max-width: var(--breite-container);
+  margin-inline: auto;
+  padding: var(--abstand-7) var(--abstand-seite);
 }
 
 .marke {
   width: fit-content;
   color: var(--farbe-flaeche);
-  font-size: 1.2rem;
+  font-size: var(--schriftgroesse-marke);
   font-weight: 700;
   text-decoration: none;
 }
@@ -63,65 +133,66 @@ a:focus-visible {
 .navigation {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--abstand-2);
 }
 
 .navigation__link {
-  padding: 6px 10px;
-  border-radius: 6px;
+  padding: var(--abstand-2) var(--abstand-4);
+  border-radius: var(--radius-klein);
   color: var(--farbe-flaeche);
   text-decoration: none;
 }
 
 .navigation__link:hover,
 .navigation__link.active {
-  background-color: #284761;
+  background-color: var(--farbe-navy-hell);
 }
 
 .seiteninhalt {
-  width: min(100% - 32px, 1200px);
-  min-height: calc(100vh - 156px);
-  margin: 0 auto;
-  padding: 32px 0;
+  flex: 1;
+  width: 100%;
+  max-width: var(--breite-container);
+  margin-inline: auto;
+  padding: var(--abstand-11) var(--abstand-seite);
 }
 
 .seitenkarte {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 24px;
+  max-width: var(--breite-karte);
+  margin-inline: auto;
+  padding: var(--abstand-9);
   border: 1px solid var(--farbe-linie);
   border-radius: var(--radius-karte);
   background-color: var(--farbe-flaeche);
-  box-shadow: 0 8px 24px rgb(16 42 67 / 6%);
+  box-shadow: 0 var(--abstand-3) var(--abstand-9) var(--farbe-schatten);
 }
 
 .seitenkarte__augenbraue {
-  margin: 0 0 8px;
+  margin: 0 0 var(--abstand-3);
   color: var(--farbe-sekundaer);
-  font-size: 0.875rem;
+  font-size: var(--schriftgroesse-klein);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--buchstabenabstand-augenbraue);
   text-transform: uppercase;
 }
 
 h1 {
   margin: 0;
   color: var(--farbe-navy);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  line-height: 1.2;
+  font-size: var(--schriftgroesse-haupttitel);
+  line-height: var(--zeilenhoehe-titel);
 }
 
 .seitenkarte__beschreibung {
-  max-width: 58ch;
-  margin: 16px 0 0;
+  max-width: var(--breite-text);
+  margin: var(--abstand-6) 0 0;
   color: var(--farbe-sekundaer);
-  font-size: 1.05rem;
+  font-size: var(--schriftgroesse-beschreibung);
 }
 
 .suchfeld {
   display: grid;
-  gap: 8px;
-  margin-top: 28px;
+  gap: var(--abstand-3);
+  margin-top: var(--abstand-10);
 }
 
 .suchfeld label {
@@ -130,41 +201,41 @@ h1 {
 
 .suchfeld input {
   width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
+  min-height: 3rem;
+  padding: var(--abstand-4) var(--abstand-5);
   border: 1px solid var(--farbe-linie);
-  border-radius: 8px;
+  border-radius: var(--radius-mittel);
   color: var(--farbe-text);
   background-color: var(--farbe-flaeche);
   font: inherit;
 }
 
 .suchfeld input:focus-visible {
-  outline: 3px solid #78b7e5;
-  outline-offset: 2px;
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: var(--abstand-3);
 }
 
 .suchfeld__hinweis {
   margin: 0;
   color: var(--farbe-sekundaer);
-  font-size: 0.9rem;
+  font-size: var(--schriftgroesse-status);
 }
 
 .statushinweis {
   width: fit-content;
-  margin: 24px 0 0;
-  padding: 8px 12px;
+  margin: var(--abstand-9) 0 0;
+  padding: var(--abstand-3) var(--abstand-5);
   border: 1px solid var(--farbe-linie);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--farbe-sekundaer);
-  font-size: 0.9rem;
+  font-size: var(--schriftgroesse-status);
 }
 
 .statusanzeige {
   margin: 0;
-  padding: 12px 16px;
+  padding: var(--abstand-5) var(--abstand-6);
   border: 1px solid var(--farbe-linie);
-  border-radius: 8px;
+  border-radius: var(--radius-mittel);
   background-color: var(--farbe-flaeche);
 }
 
@@ -179,43 +250,43 @@ h1 {
 
 .ortliste {
   display: grid;
-  gap: 12px;
-  margin: 24px 0 0;
+  gap: var(--abstand-5);
+  margin: var(--abstand-9) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .ortkarte {
-  padding: 16px;
+  padding: var(--abstand-6);
   border: 1px solid var(--farbe-linie);
-  border-radius: 10px;
+  border-radius: var(--radius-karte);
   background-color: var(--farbe-flaeche);
 }
 
 .ortkarte__titel {
   margin: 0;
   color: var(--farbe-navy);
-  font-size: 1.125rem;
+  font-size: var(--schriftgroesse-kartentitel);
 }
 
 .ortkarte__link {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-decoration-thickness: var(--text-unterstreichung-dicke);
+  text-underline-offset: var(--abstand-1);
 }
 
 .ortkarte__details {
-  margin: 4px 0 0;
+  margin: var(--abstand-1) 0 0;
   color: var(--farbe-sekundaer);
 }
 
 .spotsleer {
-  margin-top: 8px;
+  margin-top: var(--abstand-3);
 }
 
 .spotsanzahl {
-  margin: 24px 0 0;
+  margin: var(--abstand-9) 0 0;
   color: var(--farbe-sekundaer);
-  font-size: 0.9rem;
+  font-size: var(--schriftgroesse-status);
 }
 
 .spotkarte {
@@ -223,27 +294,27 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 16px;
+  gap: var(--abstand-5);
+  padding: var(--abstand-6);
   border: 1px solid var(--farbe-linie);
-  border-radius: 10px;
+  border-radius: var(--radius-karte);
   background-color: var(--farbe-flaeche);
 }
 
 .spotkarte__aktionen {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--abstand-3);
 }
 
 .entfernenaktion {
   display: inline-flex;
-  min-height: 46px;
+  min-height: 2.875rem;
   align-items: center;
   justify-content: center;
-  padding: 10px 16px;
+  padding: var(--abstand-4) var(--abstand-6);
   border: 1px solid var(--farbe-linie);
-  border-radius: 8px;
+  border-radius: var(--radius-mittel);
   color: var(--farbe-fehler);
   background-color: var(--farbe-flaeche);
   font: inherit;
@@ -253,12 +324,12 @@ h1 {
 
 .entfernenaktion:hover {
   border-color: var(--farbe-fehler);
-  background-color: #fae9e7;
+  background-color: var(--farbe-fehler-hintergrund);
 }
 
 .entfernenaktion:focus-visible {
-  outline: 3px solid #78b7e5;
-  outline-offset: 2px;
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: var(--abstand-3);
 }
 
 .ortkopf {
@@ -266,8 +337,8 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
+  gap: var(--abstand-5);
+  margin-top: var(--abstand-6);
 }
 
 .ortkopf .seitenkarte__beschreibung {
@@ -276,12 +347,12 @@ h1 {
 
 .spotbutton {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 2.75rem;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: var(--abstand-3);
+  padding: var(--abstand-3) var(--abstand-5);
   border: 1px solid var(--farbe-linie);
-  border-radius: 8px;
+  border-radius: var(--radius-mittel);
   color: var(--farbe-navy);
   background-color: var(--farbe-flaeche);
   font: inherit;
@@ -294,30 +365,30 @@ h1 {
 }
 
 .spotbutton:focus-visible {
-  outline: 3px solid #78b7e5;
-  outline-offset: 2px;
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: var(--abstand-3);
 }
 
 .spotbutton--aktiv {
   border-color: var(--farbe-erfolg);
-  color: #0e6040;
-  background-color: #e5f4ed;
+  color: var(--farbe-erfolg-text);
+  background-color: var(--farbe-erfolg-hintergrund);
 }
 
 .ortseitenabschnitt {
-  margin-top: 32px;
+  margin-top: var(--abstand-11);
 }
 
 .ortseitenabschnitt h2 {
-  margin: 0 0 12px;
+  margin: 0 0 var(--abstand-5);
   color: var(--farbe-navy);
-  font-size: 1.25rem;
+  font-size: var(--schriftgroesse-abschnitt);
 }
 
 .datumsauswahl,
 .motivsauswahl {
   display: grid;
-  gap: 8px;
+  gap: var(--abstand-3);
 }
 
 .datumsauswahl {
@@ -330,13 +401,13 @@ h1 {
 
 .auswahlknopf {
   display: flex;
-  min-height: 46px;
+  min-height: 2.875rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: var(--abstand-3);
   border: 1px solid var(--farbe-linie);
-  border-radius: 8px;
+  border-radius: var(--radius-mittel);
   color: var(--farbe-navy);
   background-color: var(--farbe-flaeche);
   font: inherit;
@@ -348,8 +419,8 @@ h1 {
 }
 
 .auswahlknopf:focus-visible {
-  outline: 3px solid #78b7e5;
-  outline-offset: 2px;
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: var(--abstand-3);
 }
 
 .auswahlknopf--aktiv {
@@ -360,32 +431,32 @@ h1 {
 
 .sonnenzeiten {
   margin: 0;
-  padding: 12px;
-  border-radius: 8px;
+  padding: var(--abstand-5);
+  border-radius: var(--radius-mittel);
   color: var(--farbe-sekundaer);
   background-color: var(--farbe-hintergrund);
 }
 
 .zeitleiste {
   display: grid;
-  gap: 10px;
-  margin: 16px 0 0;
+  gap: var(--abstand-4);
+  margin: var(--abstand-6) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .zeitleiste__eintrag {
-  padding: 12px;
+  padding: var(--abstand-5);
   border: 1px solid var(--farbe-linie);
-  border-radius: 10px;
+  border-radius: var(--radius-karte);
   background-color: var(--farbe-flaeche);
 }
 
 .zeitleistenstunde {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: var(--breite-zeitleistenzeit) minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
+  gap: var(--abstand-5);
 }
 
 .zeitleistenstunde__zeit {
@@ -395,60 +466,60 @@ h1 {
 .fotowert {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  padding: var(--abstand-3) var(--abstand-4);
+  border-radius: var(--radius-klein);
+  font-size: var(--schriftgroesse-status);
 }
 
 .fotowert--hoch {
-  color: #0e6040;
-  background-color: #e5f4ed;
+  color: var(--farbe-erfolg-text);
+  background-color: var(--farbe-erfolg-hintergrund);
 }
 
 .fotowert--gut {
-  color: #286044;
-  background-color: #eef7f0;
+  color: var(--farbe-score-gut);
+  background-color: var(--farbe-score-gut-hintergrund);
 }
 
 .fotowert--mittel {
-  color: #805911;
-  background-color: #fbf3df;
+  color: var(--farbe-score-mittel);
+  background-color: var(--farbe-score-mittel-hintergrund);
 }
 
 .fotowert--niedrig {
-  color: #842d25;
-  background-color: #fae9e7;
+  color: var(--farbe-fehler-text);
+  background-color: var(--farbe-fehler-hintergrund);
 }
 
 .stundemerkmale {
   display: flex;
   grid-column: 1 / -1;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--abstand-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .stundemerkmale li {
-  padding: 4px 8px;
+  padding: var(--abstand-1) var(--abstand-3);
   border: 1px solid var(--farbe-linie);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--farbe-navy);
-  font-size: 0.8rem;
+  font-size: var(--schriftgroesse-kompakt);
   font-weight: 700;
 }
 
 .zeitleistenstunde__werte {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--abstand-3);
   margin: 0;
 }
 
 .zeitleistenstunde__werte dt {
   color: var(--farbe-sekundaer);
-  font-size: 0.8rem;
+  font-size: var(--schriftgroesse-kompakt);
 }
 
 .zeitleistenstunde__werte dd {
@@ -457,20 +528,20 @@ h1 {
 }
 
 .scorehinweis {
-  margin: 12px 0 0;
+  margin: var(--abstand-5) 0 0;
   color: var(--farbe-sekundaer);
-  font-size: 0.9rem;
+  font-size: var(--schriftgroesse-status);
 }
 
 .briefingaktion {
   display: inline-flex;
-  min-height: 46px;
+  min-height: 2.875rem;
   align-items: center;
   justify-content: center;
-  margin-top: 20px;
-  padding: 10px 18px;
+  margin-top: var(--abstand-8);
+  padding: var(--abstand-4) var(--abstand-7);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-mittel);
   color: var(--farbe-flaeche);
   background-color: var(--farbe-navy);
   font: inherit;
@@ -480,23 +551,23 @@ h1 {
 }
 
 .briefingaktion:hover {
-  background-color: #284761;
+  background-color: var(--farbe-navy-hell);
 }
 
 .briefingaktion:focus-visible,
 .sekundaeraktion:focus-visible {
-  outline: 3px solid #78b7e5;
-  outline-offset: 2px;
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: var(--abstand-3);
 }
 
 .sekundaeraktion {
   display: inline-flex;
-  min-height: 46px;
+  min-height: 2.875rem;
   align-items: center;
   justify-content: center;
-  padding: 10px 18px;
+  padding: var(--abstand-4) var(--abstand-7);
   border: 1px solid var(--farbe-linie);
-  border-radius: 8px;
+  border-radius: var(--radius-mittel);
   color: var(--farbe-navy);
   background-color: var(--farbe-flaeche);
   font: inherit;
@@ -511,19 +582,19 @@ h1 {
 
 .briefingbereich {
   display: grid;
-  gap: 16px;
+  gap: var(--abstand-6);
 }
 
 .briefingausgabe {
-  padding: 20px;
+  padding: var(--abstand-8);
   border: 1px solid var(--farbe-linie);
-  border-radius: 10px;
+  border-radius: var(--radius-karte);
   background-color: var(--farbe-hintergrund);
 }
 
 .briefingausgabe__text {
-  max-width: 68ch;
-  line-height: 1.65;
+  max-width: var(--breite-text-briefing);
+  line-height: var(--zeilenhoehe-briefing);
 }
 
 .briefingausgabe__text p {
@@ -532,20 +603,20 @@ h1 {
 }
 
 .briefingausgabe__text p + p {
-  margin-top: 14px;
+  margin-top: var(--abstand-5);
 }
 
 .briefingausgabe__streamhinweis {
-  margin: 14px 0 0;
+  margin: var(--abstand-5) 0 0;
   color: var(--farbe-sekundaer);
-  font-size: 0.9rem;
+  font-size: var(--schriftgroesse-status);
 }
 
 .briefingausgabe__aktionen {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+  gap: var(--abstand-4);
+  margin-top: var(--abstand-6);
 }
 
 .briefingausgabe__aktionen .briefingaktion {
@@ -553,35 +624,35 @@ h1 {
 }
 
 .quellenhinweis {
-  margin: 14px 0 0;
+  margin: var(--abstand-5) 0 0;
   color: var(--farbe-sekundaer);
-  font-size: 0.85rem;
+  font-size: var(--schriftgroesse-klein);
 }
 
 .parameterliste {
   display: grid;
-  gap: 12px;
-  margin: 24px 0 0;
+  gap: var(--abstand-5);
+  margin: var(--abstand-9) 0 0;
 }
 
 .parameterliste div {
-  padding: 12px;
-  border-radius: 8px;
+  padding: var(--abstand-5);
+  border-radius: var(--radius-mittel);
   background-color: var(--farbe-hintergrund);
 }
 
 .parameterliste dt {
   color: var(--farbe-sekundaer);
-  font-size: 0.875rem;
+  font-size: var(--schriftgroesse-klein);
 }
 
 .parameterliste dd {
-  margin: 2px 0 0;
+  margin: var(--abstand-1) 0 0;
   font-weight: 700;
 }
 
 .seitenfuss {
-  padding: 16px;
+  padding: var(--abstand-6);
   color: var(--farbe-flaeche);
   background-color: var(--farbe-navy);
   text-align: center;
@@ -591,7 +662,7 @@ h1 {
   margin: 0;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 768px) {
   .seitenkopf__innen {
     flex-direction: row;
     align-items: center;
@@ -599,11 +670,11 @@ h1 {
   }
 
   .seiteninhalt {
-    padding: 56px 0;
+    padding-block: var(--abstand-14);
   }
 
   .seitenkarte {
-    padding: 36px;
+    padding: var(--abstand-12);
   }
 
   .parameterliste {
