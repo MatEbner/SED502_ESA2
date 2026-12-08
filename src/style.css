@@ -38,6 +38,7 @@
   --abstand-13: 2.5rem;
   --abstand-14: 3.5rem;
   --abstand-seite: var(--abstand-6);
+  --zielgroesse-beruehrung: 2.75rem;
 
   --breite-container: 75rem;
   --breite-karte: 75rem;
@@ -47,25 +48,27 @@
 
   --radius-klein: 0.375rem;
   --radius-mittel: 0.5rem;
+  --staerke-auswahlmarkierung: 0.125rem;
   --farbe-navy: #102a43;
   --farbe-navy-hell: #284761;
   --farbe-hintergrund: #f1f5f9;
   --farbe-flaeche: #ffffff;
   --farbe-text: #102a43;
   --farbe-sekundaer: #3e566e;
-  --farbe-linie: #cbd6e2;
+  --farbe-linie: #6f8092;
   --farbe-erfolg: #16845b;
   --farbe-erfolg-text: #0e6040;
   --farbe-erfolg-hintergrund: #e5f4ed;
   --farbe-score-gut: #286044;
   --farbe-score-gut-hintergrund: #eef7f0;
-  --farbe-warnung: #c58a25;
+  --farbe-warnung: #805911;
   --farbe-score-mittel: #805911;
   --farbe-score-mittel-hintergrund: #fbf3df;
   --farbe-fehler: #c0392b;
   --farbe-fehler-text: #842d25;
   --farbe-fehler-hintergrund: #fae9e7;
-  --farbe-fokus: #78b7e5;
+  --farbe-fokus: #005a9c;
+  --farbe-fokus-auf-dunkel: #b8e1ff;
   --farbe-schatten: rgb(16 42 67 / 6%);
   --radius-karte: 0.75rem;
   --radius-pill: 999rem;
@@ -102,9 +105,14 @@ a {
   color: inherit;
 }
 
-a:focus-visible {
+:where(a, button, input, select, textarea):focus-visible {
   outline: 3px solid var(--farbe-fokus);
   outline-offset: var(--abstand-1);
+}
+
+.seitenkopf :focus-visible,
+.seitenfuss :focus-visible {
+  outline-color: var(--farbe-fokus-auf-dunkel);
 }
 
 .seitenkopf {
@@ -123,6 +131,9 @@ a:focus-visible {
 }
 
 .marke {
+  display: flex;
+  min-height: var(--zielgroesse-beruehrung);
+  align-items: center;
   width: fit-content;
   color: var(--farbe-flaeche);
   font-size: var(--schriftgroesse-marke);
@@ -137,6 +148,11 @@ a:focus-visible {
 }
 
 .navigation__link {
+  display: inline-flex;
+  min-width: var(--zielgroesse-beruehrung);
+  min-height: var(--zielgroesse-beruehrung);
+  align-items: center;
+  justify-content: center;
   padding: var(--abstand-2) var(--abstand-4);
   border-radius: var(--radius-klein);
   color: var(--farbe-flaeche);
@@ -146,6 +162,13 @@ a:focus-visible {
 .navigation__link:hover,
 .navigation__link.active {
   background-color: var(--farbe-navy-hell);
+}
+
+.navigation__link[aria-current='page'] {
+  text-decoration-color: var(--farbe-fokus-auf-dunkel);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--text-unterstreichung-dicke);
+  text-underline-offset: var(--abstand-1);
 }
 
 .seiteninhalt {
@@ -208,11 +231,6 @@ h1 {
   color: var(--farbe-text);
   background-color: var(--farbe-flaeche);
   font: inherit;
-}
-
-.suchfeld input:focus-visible {
-  outline: 3px solid var(--farbe-fokus);
-  outline-offset: var(--abstand-3);
 }
 
 .suchfeld__hinweis {
@@ -278,6 +296,10 @@ h1 {
 }
 
 .ortkarte__link {
+  display: inline-flex;
+  min-width: var(--zielgroesse-beruehrung);
+  min-height: var(--zielgroesse-beruehrung);
+  align-items: center;
   text-decoration-thickness: var(--text-unterstreichung-dicke);
   text-underline-offset: var(--abstand-1);
 }
@@ -335,11 +357,6 @@ h1 {
   background-color: var(--farbe-fehler-hintergrund);
 }
 
-.entfernenaktion:focus-visible {
-  outline: 3px solid var(--farbe-fokus);
-  outline-offset: var(--abstand-3);
-}
-
 .ortkopf {
   display: flex;
   flex-wrap: wrap;
@@ -370,11 +387,6 @@ h1 {
 
 .spotbutton:hover {
   border-color: var(--farbe-navy);
-}
-
-.spotbutton:focus-visible {
-  outline: 3px solid var(--farbe-fokus);
-  outline-offset: var(--abstand-3);
 }
 
 .spotbutton--aktiv {
@@ -436,15 +448,11 @@ h1 {
   border-color: var(--farbe-navy);
 }
 
-.auswahlknopf:focus-visible {
-  outline: 3px solid var(--farbe-fokus);
-  outline-offset: var(--abstand-3);
-}
-
 .auswahlknopf--aktiv {
   border-color: var(--farbe-navy);
   color: var(--farbe-flaeche);
   background-color: var(--farbe-navy);
+  box-shadow: inset 0 0 0 var(--staerke-auswahlmarkierung) var(--farbe-flaeche);
 }
 
 .sonnenzeiten {
@@ -573,12 +581,6 @@ h1 {
   background-color: var(--farbe-navy-hell);
 }
 
-.briefingaktion:focus-visible,
-.sekundaeraktion:focus-visible {
-  outline: 3px solid var(--farbe-fokus);
-  outline-offset: var(--abstand-3);
-}
-
 .sekundaeraktion {
   display: inline-flex;
   min-height: 2.875rem;
@@ -700,6 +702,12 @@ h1 {
   margin: 0;
 }
 
+.seitenfuss__innen a {
+  display: inline-flex;
+  min-height: var(--zielgroesse-beruehrung);
+  align-items: center;
+}
+
 @media (min-width: 768px) {
   .seitenkopf__innen {
     flex-direction: row;
@@ -757,5 +765,15 @@ h1 {
   :root {
     --breite-container: 100rem;
     --breite-karte: 100rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }
