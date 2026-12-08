@@ -1,5 +1,6 @@
 import type { JSX } from 'react'
-import { Link, NavLink, Outlet } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 
 function heutigesDatum(): string {
   const heute = new Date()
@@ -10,8 +11,38 @@ function heutigesDatum(): string {
   return `${jahr}-${monat}-${tag}`
 }
 
+function ermittleOrtId(pfadname: string): number | null {
+  const treffer = pfadname.match(/^\/(?:ort|briefing)\/(\d+)$/)
+  const idText = treffer?.[1]
+
+  if (idText === undefined) {
+    return null
+  }
+
+  const id = Number(idText)
+  return Number.isInteger(id) && id >= 1 ? id : null
+}
+
 function Layout(): JSX.Element {
+  const ortIdAusRoute = ermittleOrtId(useLocation().pathname)
+  const [ausgewaehlteOrtId, setAusgewaehlteOrtId] = useState<number | null>(
+    null,
+  )
+
+  useEffect((): void => {
+    if (ortIdAusRoute !== null) {
+      setAusgewaehlteOrtId(ortIdAusRoute)
+    }
+  }, [ortIdAusRoute])
+
+  const aktuelleOrtId = ortIdAusRoute ?? ausgewaehlteOrtId
   const heute = heutigesDatum()
+  const ortZiel =
+    aktuelleOrtId === null ? '/ort' : `/ort/${aktuelleOrtId}`
+  const briefingZiel =
+    aktuelleOrtId === null
+      ? '/briefing'
+      : `/briefing/${aktuelleOrtId}?datum=${heute}&motiv=Landschaft`
 
   return (
     <>
@@ -24,13 +55,10 @@ function Layout(): JSX.Element {
             <NavLink className="navigation__link" to="/">
               Start
             </NavLink>
-            <NavLink className="navigation__link" to="/ort/2761369">
+            <NavLink className="navigation__link" to={ortZiel}>
               Ort
             </NavLink>
-            <NavLink
-              className="navigation__link"
-              to={`/briefing/2761369?datum=${heute}&motiv=Landschaft`}
-            >
+            <NavLink className="navigation__link" to={briefingZiel}>
               Briefing
             </NavLink>
             <NavLink className="navigation__link" to="/spots">

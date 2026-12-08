@@ -12,7 +12,9 @@ function App(): JSX.Element {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<StartSeite />} />
+          <Route path="/ort" element={<OrtSeite />} />
           <Route path="/ort/:id" element={<OrtSeite />} />
+          <Route path="/briefing" element={<BriefingSeite />} />
           <Route path="/briefing/:id" element={<BriefingSeite />} />
           <Route path="/spots" element={<SpotsSeite />} />
         </Route>

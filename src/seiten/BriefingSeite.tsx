@@ -122,6 +122,22 @@ function BriefingSeite(): JSX.Element {
     }
   }
 
+  if (ortId === undefined) {
+    return (
+      <section className="seitenkarte">
+        <p className="seitenkarte__augenbraue">Dein Aufnahmeplan</p>
+        <h1>Kein Ort ausgewählt</h1>
+        <p className="seitenkarte__beschreibung">
+          Suche zuerst auf der Startseite einen Ort und wähle einen Treffer aus.
+          Danach kannst du hier das Briefing öffnen.
+        </p>
+        <Link className="briefingaktion" to="/">
+          Zur Ortssuche
+        </Link>
+      </section>
+    )
+  }
+
   return (
     <section className="seitenkarte">
       <p className="seitenkarte__augenbraue">Dein Aufnahmeplan</p>
