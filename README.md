@@ -123,10 +123,12 @@ npm run preview
 ## Aufgabenverteilung
 
 - **Teil 1 – Mathias Ebner:** Setup, Routing, Typen, Ortssuche, Wetterdaten,
-  Zeitleiste, Foto-Score, Briefing-Daten, Responsive Design, Barrierefreiheit.
-- **Teil 2 – Maid Kero:** Gemini-Anbindung und Streaming, Briefing-Ausgabe, Prompt-Aufbereitung,
-  gespeicherte Spots, Deployment, Code Splitting, Hook-Wiederverwendung,
-  benutzerfreundliche Fehlermeldungen.
+  Zeitleiste, Foto-Score, Briefing-Daten, Responsive Design, Barrierefreiheit,
+  Suchformular-Validierung und App-Screenshots.
+- **Teil 2 – Maid Kero:** Deployment, Deployment-Umgebungsvariablen,
+  SPA-Routing-Fallback, Code Splitting, Lighthouse-Nachweise und Live-URL.
+  Gemini-Anbindung, Streaming, Prompt-Aufbereitung, gespeicherte Spots,
+  Hook-Wiederverwendung und KI-Fehlerbehandlung sind bereits umgesetzt.
 
 ## Projektstruktur
 
@@ -144,52 +146,74 @@ src/
 
 ## Projektstand
 
-### Teil 1 – abgeschlossen
+### Teil 1 – Mathias: erledigt
 
 - [x] Vite-, React- und TypeScript-Grundgerüst mit React Router
 - [x] Vier Ansichten und gemeinsame Navigation
 - [x] Gemeinsame Typen und Lade-/Fehleranzeigen
-- [x] Debouncte Ortssuche mit Open-Meteo Geocoding
+- [x] Ortssuche mit Open-Meteo Geocoding, Formularvalidierung und Absenden
 - [x] Wetter-Hooks mit Aufbereitung der parallelen API-Arrays
 - [x] Datums- und Motivwahl sowie stündliche Wetter-Zeitleiste
 - [x] Foto-Score, Goldene Stunde und Briefing-Daten
+- [x] Mobile-first Responsive Design mit Layouts ab 320px
+- [x] Semantische UI, sichtbare Tastaturfokusse, Kontrastanpassungen,
+      ausreichend große Bedienelemente und Reduced Motion
+- [x] Zugängliche Labels, Formularfehler und Statusmeldungen
+- [x] Screenshots der App-Ansichten in Desktop- und Mobilformaten
+- [x] Persönlicher Rückblick für Teil 1
 
-### Teil 2 – abgeschlossen
+### Bereits erledigt – Teil 2
 
 - [x] `useAIStream` mit Streaming und Fehlerbehandlung
 - [x] `baueBriefingPrompt` für die Briefing-Anfrage
 - [x] Briefing-Seite mit `BriefingAusgabe`
-- [x] Gespeicherte Spots mit `useLocalStorage`
+- [x] Gespeicherte Spots mit `useLocalStorage` und `useGespeicherteSpots`
 - [x] Spots-Seite mit gespeicherten Einträgen
-- [x] `SpotButton` in der Ortseite einbauen
+- [x] `SpotButton` in der Ortseite
 - [x] Fehlerfälle beim KI-Briefing behandeln
 - [x] README-Abschnitt zum KI-Feature ergänzen
+- [x] `useGespeicherteSpots` in Ort- und Spots-Seite wiederverwenden
+- [x] AI-Einsatz-Dokumentation für Teil 2
 
 ## Screenshots
 
 ### Start
 
-![alt text]({57A3C4DE-51F4-42F7-A799-DF75D9B633E1}.png)
+![Fotowetter-Planer: Startseite im Desktop-Layout mit Ortssuche]({57A3C4DE-51F4-42F7-A799-DF75D9B633E1}.png)
 
-![alt text]({B561898F-5F97-46FB-B0CA-F972F8CECCF5}.png)
+![Fotowetter-Planer: Startseite im Mobil-Layout mit Ortssuche]({B561898F-5F97-46FB-B0CA-F972F8CECCF5}.png)
 
 ### Ort
 
-![alt text]({EB58582F-2467-432D-B978-FFDB09C5A069}.png)
+![Fotowetter-Planer: Ortsseite im Desktop-Layout mit Wetter-Zeitleiste]({EB58582F-2467-432D-B978-FFDB09C5A069}.png)
 
-![alt text]({733D9FD5-9F80-438F-9417-229D28711300}.png)
+![Fotowetter-Planer: Ortsseite im Mobil-Layout mit Wetter-Zeitleiste]({733D9FD5-9F80-438F-9417-229D28711300}.png)
 
 ### Briefing
 
-![alt text]({C9FF928C-3CC1-4FF5-9BB4-F43FE1A45C01}.png)
+![Fotowetter-Planer: Briefing-Seite im Desktop-Layout]({C9FF928C-3CC1-4FF5-9BB4-F43FE1A45C01}.png)
 
-![alt text]({80A7F0F4-2BE8-4895-BDF3-1536D5ED82B8}.png)
+![Fotowetter-Planer: Briefing-Seite im Mobil-Layout]({80A7F0F4-2BE8-4895-BDF3-1536D5ED82B8}.png)
 
 ### Spots
 
-![alt text]({A74338E2-D406-44AB-A2D6-5AA1A08B6C84}.png)
+![Fotowetter-Planer: gespeicherte Spots im Desktop-Layout]({A74338E2-D406-44AB-A2D6-5AA1A08B6C84}.png)
 
-![alt text]({85289429-8328-4E47-A8B0-1294E872EB0B}.png)
+![Fotowetter-Planer: gespeicherte Spots im Mobil-Layout]({85289429-8328-4E47-A8B0-1294E872EB0B}.png)
+
+## Noch offen – Maid Kero (Teil 2)
+
+- [ ] Anwendung auf Vercel oder Netlify deployen und öffentlich erreichbar machen
+- [ ] `VITE_LLM_API_KEY` als Deployment-Umgebungsvariable konfigurieren.
+      Wichtig: `VITE_`-Werte werden in den Client-Build eingebunden und sind im
+      Browser auslesbar; keinen privaten Schlüssel als geheim betrachten.
+- [ ] SPA-Routing-Fallback konfigurieren, damit direkte Routenaufrufe
+      funktionieren (`vercel.json` oder `public/_redirects`)
+- [ ] Mindestens zwei Seiten mit `React.lazy()` und `Suspense` laden;
+      `LadeAnzeige` als Fallback verwenden
+- [ ] `npm run build` ohne Fehler und Warnungen ausführen
+- [ ] Die öffentliche Live-URL hier eintragen
+- [ ] Persönlichen Rückblick für Teil 2 (maximal 200 Wörter) ergänzen
 
 **Live-URL:** TODO (Teil 2)
 
